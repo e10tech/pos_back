@@ -21,3 +21,8 @@ node_modules/
 
 # 証明書ファイル
 *.key
+
+# Database
+# ローカルのテスト用DBファイルはバージョン管理に含めない
+*.db
+*.db-journal

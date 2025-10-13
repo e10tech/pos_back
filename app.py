@@ -10,6 +10,7 @@ app = FastAPI()
 origins = [
     "https://localhost:3000",  # Next.js (HTTPS)
     "http://localhost:3000",  # Next.js (HTTP, 念のため)
+    "https://app-002-gen10-step3-1-node-oshima32.azurewebsites.net",
 ]
 
 app.add_middleware(

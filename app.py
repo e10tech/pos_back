@@ -1,8 +1,24 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from db_control import crud, schemas, config
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+# --- CORS設定を追加 ---
+# アクセスを許可するオリジン（フロントエンドのURL）のリスト
+origins = [
+    "https://localhost:3000",  # Next.js (HTTPS)
+    "http://localhost:3000",  # Next.js (HTTP, 念のため)
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,  # originsリストで指定したオリジンからのアクセスを許可
+    allow_credentials=True,
+    allow_methods=["*"],  # すべてのHTTPメソッドを許可 (GET, POSTなど)
+    allow_headers=["*"],  # すべてのHTTPヘッダーを許可
+)
 
 
 # データベースセッションを取得するための依存関係

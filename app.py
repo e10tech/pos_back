@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from db_control import crud, schemas, config
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(docs_url=None, redoc_url=None)
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 # --- CORS設定を追加 ---
 # アクセスを許可するオリジン（フロントエンドのURL）のリスト
